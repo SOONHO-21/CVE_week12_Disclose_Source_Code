@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  apache:
+    build: ./apache
+    container_name: apache_disclose
+    ports:
+      - "8081:80"
+    depends_on:
+      - php
+    volumes:
+      - ./php:/var/www/html
+
+  php:
+    image: php:8.2-fpm
+    container_name: php_fpm_disclose
+    volumes:
+      - ./php:/var/www/html
