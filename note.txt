@@ -43,3 +43,18 @@ http://www.local:8081/config.php -> PHP 실행됨
 http://static.local:8081/config.php -> PHP 소스코드 그대로 노출
 
     # DocumentRoot "/var/www/html"
+
+도커 CLI 환경 접속하기
+C:\HackingStudy\week12_Mislead_RewriteFlag_Assignment>docker exec -it apache_disclose bash
+root@a5b1f8279466:/var/www/html# apache2ctl -M | grep php
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.20.0.2. Set the 'ServerName' directive globally to suppress this message
+ php_module (shared)
+
+root@8f219dbcc7ac:/usr/local/apache2# ls -l /usr/local/apache2/modules/ | grep cgi
+-rwxr-xr-x 1 root root   91064 Jun 13  2024 mod_authnz_fcgi.so
+-rwxr-xr-x 1 root root   88784 Jun 13  2024 mod_cgi.so
+-rwxr-xr-x 1 root root  123352 Jun 13  2024 mod_cgid.so
+-rwxr-xr-x 1 root root   97240 Jun 13  2024 mod_proxy_fcgi.so
+-rwxr-xr-x 1 root root   70376 Jun 13  2024 mod_proxy_scgi.so
+root@8f219dbcc7ac:/usr/local/apache2# apachectl -M | grep cgi
+ proxy_fcgi_module (shared)
